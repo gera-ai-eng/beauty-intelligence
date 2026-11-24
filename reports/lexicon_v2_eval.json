@@ -1,0 +1,489 @@
+{
+  "n_reviews": 1092411,
+  "base_negative_rate": 0.1044,
+  "negatives_with_cause_factor": {
+    "v1": 0.8026,
+    "v2": 0.8142
+  },
+  "factor_table": {
+    "no_effect": {
+      "pct_reviews_v2": 0.0489,
+      "pct_neg_v2": 0.5314,
+      "lift_v2": 5.0915,
+      "share_of_negatives_v2": 0.2488,
+      "pct_reviews_v1": 0.0448,
+      "pct_neg_v1": 0.535,
+      "lift_v1": 5.1264,
+      "share_of_negatives_v1": 0.2296
+    },
+    "skin_reaction": {
+      "pct_reviews_v2": 0.0853,
+      "pct_neg_v2": 0.261,
+      "lift_v2": 2.5009,
+      "share_of_negatives_v2": 0.2133,
+      "pct_reviews_v1": 0.137,
+      "pct_neg_v1": 0.2002,
+      "lift_v1": 1.9186,
+      "share_of_negatives_v1": 0.2628
+    },
+    "scent": {
+      "pct_reviews_v2": 0.2184,
+      "pct_neg_v2": 0.0949,
+      "lift_v2": 0.9091,
+      "share_of_negatives_v2": 0.1985,
+      "pct_reviews_v1": 0.2184,
+      "pct_neg_v1": 0.0949,
+      "lift_v1": 0.9091,
+      "share_of_negatives_v1": 0.1985
+    },
+    "hype": {
+      "pct_reviews_v2": 0.0371,
+      "pct_neg_v2": 0.479,
+      "lift_v2": 4.59,
+      "share_of_negatives_v2": 0.1704,
+      "pct_reviews_v1": 0.0371,
+      "pct_neg_v1": 0.479,
+      "lift_v1": 4.59,
+      "share_of_negatives_v1": 0.1704
+    },
+    "texture": {
+      "pct_reviews_v2": 0.0812,
+      "pct_neg_v2": 0.2067,
+      "lift_v2": 1.9805,
+      "share_of_negatives_v2": 0.1608,
+      "pct_reviews_v1": 0.0717,
+      "pct_neg_v1": 0.1987,
+      "lift_v1": 1.9036,
+      "share_of_negatives_v1": 0.1366
+    },
+    "value": {
+      "pct_reviews_v2": 0.0557,
+      "pct_neg_v2": 0.2792,
+      "lift_v2": 2.6757,
+      "share_of_negatives_v2": 0.1491,
+      "pct_reviews_v1": 0.0557,
+      "pct_neg_v1": 0.2792,
+      "lift_v1": 2.6757,
+      "share_of_negatives_v1": 0.1491
+    },
+    "dryness": {
+      "pct_reviews_v2": 0.0504,
+      "pct_neg_v2": 0.188,
+      "lift_v2": 1.8017,
+      "share_of_negatives_v2": 0.0908,
+      "pct_reviews_v1": 0.0504,
+      "pct_neg_v1": 0.188,
+      "lift_v1": 1.8017,
+      "share_of_negatives_v1": 0.0908
+    },
+    "return_intent": {
+      "pct_reviews_v2": 0.0117,
+      "pct_neg_v2": 0.6928,
+      "lift_v2": 6.6383,
+      "share_of_negatives_v2": 0.0777,
+      "pct_reviews_v1": 0.0117,
+      "pct_neg_v1": 0.6928,
+      "lift_v1": 6.6383,
+      "share_of_negatives_v1": 0.0777
+    },
+    "packaging": {
+      "pct_reviews_v2": 0.0548,
+      "pct_neg_v2": 0.0975,
+      "lift_v2": 0.9342,
+      "share_of_negatives_v2": 0.0512,
+      "pct_reviews_v1": 0.0548,
+      "pct_neg_v1": 0.0975,
+      "lift_v1": 0.9342,
+      "share_of_negatives_v1": 0.0512
+    },
+    "skin_type_mismatch": {
+      "pct_reviews_v2": 0.0095,
+      "pct_neg_v2": 0.4715,
+      "lift_v2": 4.5175,
+      "share_of_negatives_v2": 0.0428,
+      "pct_reviews_v1": null,
+      "pct_neg_v1": null,
+      "lift_v1": null,
+      "share_of_negatives_v1": null
+    },
+    "condition_not_treated": {
+      "pct_reviews_v2": 0.0055,
+      "pct_neg_v2": 0.4254,
+      "lift_v2": 4.0763,
+      "share_of_negatives_v2": 0.0225,
+      "pct_reviews_v1": null,
+      "pct_neg_v1": null,
+      "lift_v1": null,
+      "share_of_negatives_v1": null
+    },
+    "color_finish": {
+      "pct_reviews_v2": 0.0067,
+      "pct_neg_v2": 0.2626,
+      "lift_v2": 2.5162,
+      "share_of_negatives_v2": 0.0168,
+      "pct_reviews_v1": 0.0066,
+      "pct_neg_v1": 0.2599,
+      "lift_v1": 2.4899,
+      "share_of_negatives_v1": 0.0165
+    },
+    "reformulation": {
+      "pct_reviews_v2": 0.0037,
+      "pct_neg_v2": 0.4407,
+      "lift_v2": 4.2227,
+      "share_of_negatives_v2": 0.0156,
+      "pct_reviews_v1": 0.0037,
+      "pct_neg_v1": 0.4407,
+      "lift_v1": 4.2227,
+      "share_of_negatives_v1": 0.0156
+    },
+    "ethics_sustainability": {
+      "pct_reviews_v2": 0.0115,
+      "pct_neg_v2": 0.0763,
+      "lift_v2": 0.7308,
+      "share_of_negatives_v2": 0.0084,
+      "pct_reviews_v1": null,
+      "pct_neg_v1": null,
+      "lift_v1": null,
+      "share_of_negatives_v1": null
+    },
+    "tool_defect": {
+      "pct_reviews_v2": 0.0013,
+      "pct_neg_v2": 0.4578,
+      "lift_v2": 4.3861,
+      "share_of_negatives_v2": 0.0056,
+      "pct_reviews_v1": null,
+      "pct_neg_v1": null,
+      "lift_v1": null,
+      "share_of_negatives_v1": null
+    },
+    "underfill": {
+      "pct_reviews_v2": 0.0013,
+      "pct_neg_v2": 0.3913,
+      "lift_v2": 3.749,
+      "share_of_negatives_v2": 0.005,
+      "pct_reviews_v1": null,
+      "pct_neg_v1": null,
+      "lift_v1": null,
+      "share_of_negatives_v1": null
+    },
+    "logistics": {
+      "pct_reviews_v2": 0.0016,
+      "pct_neg_v2": 0.2675,
+      "lift_v2": 2.5633,
+      "share_of_negatives_v2": 0.004,
+      "pct_reviews_v1": 0.0016,
+      "pct_neg_v1": 0.2675,
+      "lift_v1": 2.5633,
+      "share_of_negatives_v1": 0.004
+    }
+  },
+  "skin_reaction_v1_to_v2": {
+    "dropped": {
+      "n": 58148,
+      "pct_neg": 0.1059,
+      "share": 0.3887
+    },
+    "kept_skin_reaction": {
+      "n": 90507,
+      "pct_neg": 0.2588,
+      "share": 0.605
+    },
+    "moved_condition_not_treated": {
+      "n": 954,
+      "pct_neg": 0.3931,
+      "share": 0.0064
+    }
+  },
+  "topic_coverage": {
+    "v1": {
+      "topics": 59,
+      "of": 87,
+      "in_topic_reviews_share": 0.7101
+    },
+    "v2": {
+      "topics": 63,
+      "of": 87,
+      "in_topic_reviews_share": 0.6656
+    }
+  },
+  "topics_gained": [
+    {
+      "topic": 18,
+      "size": 882,
+      "words": "hydrating, hydration, hydrate, hydrate skin, did hydrate, hydrated, product hydrating, doesnt hydrate",
+      "dominant_factor_v1": "no_effect",
+      "dom_share_v1": 0.22,
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.507
+    },
+    {
+      "topic": 21,
+      "size": 854,
+      "words": "oily skin, oily, skin oily, good oily, combination, combination skin, recommend oily, combo skin",
+      "dominant_factor_v1": "skin_reaction",
+      "dom_share_v1": 0.248,
+      "dominant_factor_v2": "skin_type_mismatch",
+      "dom_share_v2": 0.667
+    },
+    {
+      "topic": 41,
+      "size": 541,
+      "words": "roller, battery, app, device, stone, charge, quality, charged",
+      "dominant_factor_v1": "value",
+      "dom_share_v1": 0.231,
+      "dominant_factor_v2": "tool_defect",
+      "dom_share_v2": 0.368
+    },
+    {
+      "topic": 44,
+      "size": 496,
+      "words": "spf, protection, spf 50, sunscreen, spf 30, sun, 50, spfs",
+      "dominant_factor_v1": "skin_reaction",
+      "dom_share_v1": 0.26,
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.3
+    },
+    {
+      "topic": 50,
+      "size": 430,
+      "words": "gritty, grainy, consistency, texture, weird texture, grainy texture, like texture, gritty texture",
+      "dominant_factor_v1": "texture",
+      "dom_share_v1": 0.172,
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.395
+    },
+    {
+      "topic": 54,
+      "size": 393,
+      "words": "half, jar, tube, container, half product, filled, air, opened",
+      "dominant_factor_v1": "value",
+      "dom_share_v1": 0.214,
+      "dominant_factor_v2": "underfill",
+      "dom_share_v2": 0.366
+    },
+    {
+      "topic": 59,
+      "size": 352,
+      "words": "moisturizing, moisturize, moisture, moisturizing really, did moisturize, moisturizer, skin moisturizing, moisturize skin",
+      "dominant_factor_v1": "dryness",
+      "dom_share_v1": 0.196,
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.597
+    },
+    {
+      "topic": 62,
+      "size": 341,
+      "words": "heavy, spread, pasty, night cream, blend, spread face, paste, hard",
+      "dominant_factor_v1": "texture",
+      "dom_share_v1": 0.252,
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.364
+    },
+    {
+      "topic": 63,
+      "size": 339,
+      "words": "absorb, does absorb, doesnt absorb, absorb skin, didnt absorb, sits, sits skin, absorbed",
+      "dominant_factor_v1": "texture",
+      "dom_share_v1": 0.286,
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.726
+    },
+    {
+      "topic": 71,
+      "size": 257,
+      "words": "skip, cruelty free, cruelty, animals, vegan, crueltyfree, animal, tests",
+      "dominant_factor_v1": "no_effect",
+      "dom_share_v1": 0.198,
+      "dominant_factor_v2": "ethics_sustainability",
+      "dom_share_v2": 0.315
+    },
+    {
+      "topic": 79,
+      "size": 227,
+      "words": "heavy, lightweight, heavy skin, way heavy, skin heavy, light, cream heavy, heavy cream",
+      "dominant_factor_v1": "skin_reaction",
+      "dom_share_v1": 0.22,
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.568
+    },
+    {
+      "topic": 80,
+      "size": 218,
+      "words": "polyethylene, plastic, contains, plastics, environment, micro, green, drain",
+      "dominant_factor_v1": "texture",
+      "dom_share_v1": 0.083,
+      "dominant_factor_v2": "ethics_sustainability",
+      "dom_share_v2": 0.853
+    }
+  ],
+  "topics_still_uncovered": [
+    {
+      "topic": 2,
+      "size": 5308,
+      "words": "lips, lip, lip balm, balm, chapped, lip mask, dry lips, lips dry",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.278
+    },
+    {
+      "topic": 3,
+      "size": 3736,
+      "words": "remove, cleanser, mascara, makeup, remove makeup, remover, eye makeup, makeup remover",
+      "dominant_factor_v2": "scent",
+      "dom_share_v2": 0.204
+    },
+    {
+      "topic": 4,
+      "size": 3363,
+      "words": "nope, skin nope, felt, unfortunately, normal, nope really, break, broke",
+      "dominant_factor_v2": "skin_reaction",
+      "dom_share_v2": 0.297
+    },
+    {
+      "topic": 5,
+      "size": 3048,
+      "words": "mask, masks, face mask, mask did, sheet, using mask, used mask, like mask",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.28
+    },
+    {
+      "topic": 12,
+      "size": 1179,
+      "words": "dead skin, dead, exfoliating, scrub, exfoliate, exfoliation, exfoliant, exfoliator",
+      "dominant_factor_v2": "value",
+      "dom_share_v2": 0.223
+    },
+    {
+      "topic": 26,
+      "size": 777,
+      "words": "foundation, primer, matte, cc, primers, cc cream, foundations, coverage",
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.273
+    },
+    {
+      "topic": 28,
+      "size": 726,
+      "words": "okay, ok, just ok, just okay, good, alright, best, okay didnt",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.259
+    },
+    {
+      "topic": 29,
+      "size": 721,
+      "words": "glow, glow recipe, recipe, glowy, skin glow, love glow, didnt glow, glow like",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.227
+    },
+    {
+      "topic": 30,
+      "size": 720,
+      "words": "fan, fan didnt, skin fan, product fan, fan really, fan product, fan did, wasnt fan",
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.257
+    },
+    {
+      "topic": 32,
+      "size": 674,
+      "words": "tatcha, tatcha products, love tatcha, water cream, rice, tatcha product, tatchas, tatcha water",
+      "dominant_factor_v2": "hype",
+      "dom_share_v2": 0.291
+    },
+    {
+      "topic": 38,
+      "size": 565,
+      "words": "vitamin, vitamin serum, vitamin serums, vitamin products, vitamin product, serum, vit, serums",
+      "dominant_factor_v2": "scent",
+      "dom_share_v2": 0.276
+    },
+    {
+      "topic": 40,
+      "size": 542,
+      "words": "tones, fair skin, fair, pale, skin tones, color, darker, yellow",
+      "dominant_factor_v2": "color_finish",
+      "dom_share_v2": 0.236
+    },
+    {
+      "topic": 42,
+      "size": 529,
+      "words": "sephora, fake reviews, employees, write, repurchase, write reviews, reviews sephora, fake",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.268
+    },
+    {
+      "topic": 43,
+      "size": 511,
+      "words": "influenster, free influenster, received, free, sample, received product, product free, free sample",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.25
+    },
+    {
+      "topic": 48,
+      "size": 439,
+      "words": "size, sample size, sample, size product, trial size, trial, bought size, purchase size",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.237
+    },
+    {
+      "topic": 60,
+      "size": 347,
+      "words": "ultra repair, ultra, repair, moisturizer, cream, repair cream, dry skin, worst moisturizer",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.3
+    },
+    {
+      "topic": 61,
+      "size": 344,
+      "words": "clinique, mineral oil, love clinique, clinique products, mineral, cliniques, clinique product, using clinique",
+      "dominant_factor_v2": "skin_reaction",
+      "dom_share_v2": 0.288
+    },
+    {
+      "topic": 65,
+      "size": 332,
+      "words": "mist, water, spray, mists, just water, face mist, expensive water, fine mist",
+      "dominant_factor_v2": "scent",
+      "dom_share_v2": 0.28
+    },
+    {
+      "topic": 66,
+      "size": 319,
+      "words": "stars, star, zero stars, zero, rate, stars possible, product zero, stars option",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.276
+    },
+    {
+      "topic": 72,
+      "size": 255,
+      "words": "silicone, dimethicone, silicones, like silicone, ingredient, primer, silicon, second ingredient",
+      "dominant_factor_v2": "skin_reaction",
+      "dom_share_v2": 0.235
+    },
+    {
+      "topic": 74,
+      "size": 241,
+      "words": "recommend recommend, recommend, dont recommend, recommend product, recommend dont, wouldnt recommend, product recommend, recommended",
+      "dominant_factor_v2": "skin_reaction",
+      "dom_share_v2": 0.249
+    },
+    {
+      "topic": 76,
+      "size": 230,
+      "words": "oily, oily oily, face oily, super oily, oily wanted, skin oily, oily face, oily didnt",
+      "dominant_factor_v2": "texture",
+      "dom_share_v2": 0.23
+    },
+    {
+      "topic": 77,
+      "size": 230,
+      "words": "taste, drink, flavor, tastes, powder, supplement, drinking, goop",
+      "dominant_factor_v2": "no_effect",
+      "dom_share_v2": 0.135
+    },
+    {
+      "topic": 83,
+      "size": 211,
+      "words": "milia, clinique, love clinique, eyes, eye, eye cream, rich, bumps",
+      "dominant_factor_v2": "skin_reaction",
+      "dom_share_v2": 0.251
+    }
+  ]
+}

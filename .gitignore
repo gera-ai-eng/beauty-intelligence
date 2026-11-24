@@ -1,0 +1,29 @@
+# Data (not versioned: size + Kaggle license)
+data/raw/
+data/processed/
+
+# Generated database
+*.duckdb
+*.duckdb.wal
+
+# Python / environment
+venv_bi/
+venv_bi312/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Personal working files (not published)
+sql/exercises/
+docs/
+scratch/
+models/
+PROJECT_STATE.md

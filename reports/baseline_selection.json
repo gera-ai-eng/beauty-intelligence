@@ -1,0 +1,131 @@
+{
+  "sklearn_version": "1.9.1",
+  "tfidf_params": {
+    "ngram_range": "(1, 2)",
+    "min_df": "5",
+    "max_df": "0.9",
+    "sublinear_tf": "True",
+    "strip_accents": "unicode",
+    "dtype": "<class 'numpy.float32'>"
+  },
+  "c_grid": [
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0
+  ],
+  "plateau_tol": 0.002,
+  "val_prevalence": 0.1116,
+  "dummy_prior": {
+    "val_pr_auc": 0.1116,
+    "val_roc_auc": 0.5
+  },
+  "grid": [
+    {
+      "use_title": false,
+      "C": 0.3,
+      "n_features": 82292,
+      "val_pr_auc": 0.9003,
+      "val_roc_auc": 0.9829
+    },
+    {
+      "use_title": false,
+      "C": 1.0,
+      "n_features": 82292,
+      "val_pr_auc": 0.9238,
+      "val_roc_auc": 0.9873
+    },
+    {
+      "use_title": false,
+      "C": 3.0,
+      "n_features": 82292,
+      "val_pr_auc": 0.9348,
+      "val_roc_auc": 0.9893
+    },
+    {
+      "use_title": false,
+      "C": 10.0,
+      "n_features": 82292,
+      "val_pr_auc": 0.9388,
+      "val_roc_auc": 0.9898
+    },
+    {
+      "use_title": false,
+      "C": 30.0,
+      "n_features": 82292,
+      "val_pr_auc": 0.9385,
+      "val_roc_auc": 0.9895
+    },
+    {
+      "use_title": false,
+      "C": 100.0,
+      "n_features": 82292,
+      "val_pr_auc": 0.9373,
+      "val_roc_auc": 0.989
+    },
+    {
+      "use_title": true,
+      "C": 0.3,
+      "n_features": 85323,
+      "val_pr_auc": 0.9272,
+      "val_roc_auc": 0.9882
+    },
+    {
+      "use_title": true,
+      "C": 1.0,
+      "n_features": 85323,
+      "val_pr_auc": 0.9452,
+      "val_roc_auc": 0.9914
+    },
+    {
+      "use_title": true,
+      "C": 3.0,
+      "n_features": 85323,
+      "val_pr_auc": 0.9541,
+      "val_roc_auc": 0.9929
+    },
+    {
+      "use_title": true,
+      "C": 10.0,
+      "n_features": 85323,
+      "val_pr_auc": 0.9577,
+      "val_roc_auc": 0.9934
+    },
+    {
+      "use_title": true,
+      "C": 30.0,
+      "n_features": 85323,
+      "val_pr_auc": 0.9579,
+      "val_roc_auc": 0.9933
+    },
+    {
+      "use_title": true,
+      "C": 100.0,
+      "n_features": 85323,
+      "val_pr_auc": 0.9573,
+      "val_roc_auc": 0.9931
+    }
+  ],
+  "selected": {
+    "use_title": true,
+    "C": 10.0,
+    "n_features": 85323,
+    "val_pr_auc": 0.9577,
+    "val_roc_auc": 0.9934,
+    "val_at_0.5": {
+      "threshold": 0.5,
+      "precision": 0.8416,
+      "recall": 0.9271,
+      "f1": 0.8823
+    },
+    "val_at_tuned": {
+      "threshold": 0.5966,
+      "precision": 0.8781,
+      "recall": 0.9122,
+      "f1": 0.8948
+    }
+  },
+  "runtime_s": 58.7
+}

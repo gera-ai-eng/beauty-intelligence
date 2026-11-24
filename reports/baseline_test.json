@@ -1,0 +1,43 @@
+{
+  "model": {
+    "C": 10.0,
+    "use_title": true,
+    "threshold": 0.5966
+  },
+  "test_n": 15000,
+  "test_n_products": 311,
+  "test_prevalence": 0.0977,
+  "dummy_pr_auc": 0.0977,
+  "pr_auc": 0.9517,
+  "roc_auc": 0.9924,
+  "at_tuned_threshold": {
+    "threshold": 0.5966,
+    "precision": 0.8798,
+    "recall": 0.9086,
+    "f1": 0.894
+  },
+  "at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.8459,
+    "recall": 0.9284,
+    "f1": 0.8852
+  },
+  "confusion_matrix": {
+    "tn": 13352,
+    "fp": 182,
+    "fn": 134,
+    "tp": 1332
+  },
+  "bootstrap": {
+    "n_boot": 1000,
+    "unit": "product",
+    "pr_auc_95ci": [
+      0.9393,
+      0.9613
+    ],
+    "f1_95ci": [
+      0.88,
+      0.906
+    ]
+  }
+}

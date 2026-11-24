@@ -1,0 +1,43 @@
+{
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "use_title": true,
+    "max_len": 256,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "epochs": 2,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "mega_batch_factor": 50,
+    "plateau_tol": 0.002,
+    "seed": 42
+  },
+  "selected_epoch": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.18110376250928145,
+      "val_pr_auc": 0.9598125844188554,
+      "val_roc_auc": 0.9949344227138546,
+      "train_min": 35.0,
+      "eval_min": 7.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.057729894702354054,
+      "val_pr_auc": 0.972279090403908,
+      "val_roc_auc": 0.9960659814510884,
+      "train_min": 34.2,
+      "eval_min": 7.3
+    }
+  ],
+  "n_train": 15000,
+  "n_val": 15000,
+  "versions": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.22.2"
+  }
+}

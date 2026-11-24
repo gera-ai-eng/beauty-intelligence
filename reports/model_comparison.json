@@ -1,0 +1,224 @@
+{
+  "test_n": 15000,
+  "thresholds": {
+    "baseline": 0.5966,
+    "distilbert": 0.972
+  },
+  "paired_bootstrap": {
+    "n_boot": 1000,
+    "unit": "product",
+    "direction": "B - A",
+    "pr_auc": {
+      "delta": 0.0087,
+      "95ci": [
+        0.0007,
+        0.0176
+      ],
+      "p_delta_le_0": 0.015
+    },
+    "f1": {
+      "delta": 0.0121,
+      "95ci": [
+        0.001,
+        0.0241
+      ],
+      "p_delta_le_0": 0.016
+    }
+  },
+  "agreement": {
+    "same_prediction": 0.9771,
+    "spearman_scores": 0.7126
+  },
+  "error_sets": {
+    "fn_both": 63,
+    "fn_fixed": 71,
+    "fn_new": 77,
+    "tp_both": 1255,
+    "fp_both": 61,
+    "fp_fixed": 121,
+    "fp_new": 74,
+    "tn_both": 13278
+  },
+  "error_sets_by_rating": {
+    "fn_both": {
+      "1": 8,
+      "2": 55,
+      "4": 0,
+      "5": 0
+    },
+    "fn_fixed": {
+      "1": 19,
+      "2": 52,
+      "4": 0,
+      "5": 0
+    },
+    "fn_new": {
+      "1": 24,
+      "2": 53,
+      "4": 0,
+      "5": 0
+    },
+    "tp_both": {
+      "1": 723,
+      "2": 532,
+      "4": 0,
+      "5": 0
+    },
+    "fp_both": {
+      "1": 0,
+      "2": 0,
+      "4": 49,
+      "5": 12
+    },
+    "fp_fixed": {
+      "1": 0,
+      "2": 0,
+      "4": 80,
+      "5": 41
+    },
+    "fp_new": {
+      "1": 0,
+      "2": 0,
+      "4": 44,
+      "5": 30
+    },
+    "tn_both": {
+      "1": 0,
+      "2": 0,
+      "4": 2790,
+      "5": 10488
+    }
+  },
+  "factor_share_by_set": {
+    "fn_both": {
+      "color_finish": 0.016,
+      "dryness": 0.079,
+      "hype": 0.048,
+      "logistics": 0.0,
+      "no_effect": 0.111,
+      "packaging": 0.111,
+      "reformulation": 0.016,
+      "return_intent": 0.0,
+      "scent": 0.206,
+      "skin_reaction": 0.143,
+      "texture": 0.032,
+      "value": 0.032,
+      "any_factor": 0.476
+    },
+    "fn_fixed": {
+      "color_finish": 0.028,
+      "dryness": 0.085,
+      "hype": 0.028,
+      "logistics": 0.0,
+      "no_effect": 0.211,
+      "packaging": 0.056,
+      "reformulation": 0.0,
+      "return_intent": 0.028,
+      "scent": 0.225,
+      "skin_reaction": 0.155,
+      "texture": 0.141,
+      "value": 0.028,
+      "any_factor": 0.746
+    },
+    "fn_new": {
+      "color_finish": 0.013,
+      "dryness": 0.078,
+      "hype": 0.143,
+      "logistics": 0.0,
+      "no_effect": 0.117,
+      "packaging": 0.078,
+      "reformulation": 0.0,
+      "return_intent": 0.065,
+      "scent": 0.273,
+      "skin_reaction": 0.156,
+      "texture": 0.104,
+      "value": 0.065,
+      "any_factor": 0.701
+    },
+    "tp_both": {
+      "color_finish": 0.008,
+      "dryness": 0.08,
+      "hype": 0.167,
+      "logistics": 0.006,
+      "no_effect": 0.262,
+      "packaging": 0.053,
+      "reformulation": 0.012,
+      "return_intent": 0.078,
+      "scent": 0.212,
+      "skin_reaction": 0.268,
+      "texture": 0.158,
+      "value": 0.17,
+      "any_factor": 0.85
+    },
+    "fp_both": {
+      "color_finish": 0.016,
+      "dryness": 0.066,
+      "hype": 0.049,
+      "logistics": 0.016,
+      "no_effect": 0.148,
+      "packaging": 0.082,
+      "reformulation": 0.0,
+      "return_intent": 0.066,
+      "scent": 0.246,
+      "skin_reaction": 0.213,
+      "texture": 0.049,
+      "value": 0.18,
+      "any_factor": 0.738
+    },
+    "fp_fixed": {
+      "color_finish": 0.017,
+      "dryness": 0.025,
+      "hype": 0.058,
+      "logistics": 0.0,
+      "no_effect": 0.132,
+      "packaging": 0.099,
+      "reformulation": 0.025,
+      "return_intent": 0.033,
+      "scent": 0.24,
+      "skin_reaction": 0.165,
+      "texture": 0.19,
+      "value": 0.058,
+      "any_factor": 0.669
+    },
+    "fp_new": {
+      "color_finish": 0.027,
+      "dryness": 0.081,
+      "hype": 0.041,
+      "logistics": 0.014,
+      "no_effect": 0.068,
+      "packaging": 0.068,
+      "reformulation": 0.0,
+      "return_intent": 0.014,
+      "scent": 0.122,
+      "skin_reaction": 0.257,
+      "texture": 0.095,
+      "value": 0.041,
+      "any_factor": 0.5
+    },
+    "tn_both": {
+      "color_finish": 0.005,
+      "dryness": 0.037,
+      "hype": 0.014,
+      "logistics": 0.001,
+      "no_effect": 0.011,
+      "packaging": 0.058,
+      "reformulation": 0.002,
+      "return_intent": 0.002,
+      "scent": 0.228,
+      "skin_reaction": 0.102,
+      "texture": 0.064,
+      "value": 0.037,
+      "any_factor": 0.44
+    }
+  },
+  "contrast_share_by_set": {
+    "fn_both": 0.794,
+    "fn_fixed": 0.732,
+    "fn_new": 0.701,
+    "tp_both": 0.59,
+    "fp_both": 0.787,
+    "fp_fixed": 0.744,
+    "fp_new": 0.824,
+    "tn_both": 0.42
+  }
+}
