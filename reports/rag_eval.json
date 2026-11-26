@@ -1,0 +1,107 @@
+{
+  "settings": {
+    "k": 8,
+    "max_distance": 0.6,
+    "dump_threshold": 4,
+    "n_questions": 42
+  },
+  "retrieval": {
+    "plain": {
+      "n_questions": 17,
+      "hit@8": 1.0,
+      "hit@3": 1.0,
+      "precision@8": 0.669,
+      "precision@3": 0.725,
+      "mrr@8": 0.902,
+      "mean_base_rate": 0.298,
+      "lift_precision@8": 2.247
+    },
+    "mmr": {
+      "n_questions": 17,
+      "hit@8": 1.0,
+      "hit@3": 1.0,
+      "precision@8": 0.699,
+      "precision@3": 0.765,
+      "mrr@8": 0.912,
+      "mean_base_rate": 0.298,
+      "lift_precision@8": 2.346
+    }
+  },
+  "models": {
+    "qwen2.5:7b": {
+      "n_questions": 42,
+      "routing_accuracy": 0.952,
+      "refusal_recall_unanswerable": 0.875,
+      "refusal_source_unanswerable": {
+        "llm": 6,
+        "retrieval": 1,
+        "none": 1
+      },
+      "false_refusal_rate": 0.118,
+      "refusal_rate_by_type": {
+        "aggregate": 0.0,
+        "specific": 0.118,
+        "trap": 0.667,
+        "unanswerable": 0.875
+      },
+      "refusal_kind_unanswerable": {
+        "full": 7,
+        "none": 1
+      },
+      "abstention_unanswerable": 0.875,
+      "refusal_kind_answerable": {
+        "none": 26,
+        "full": 5,
+        "hedged": 3
+      },
+      "answers_with_invalid_citation": 0.0,
+      "mean_citations_per_answer": 7.4,
+      "mean_cites_per_bullet": 3.44,
+      "share_uncited_bullets": 0.011,
+      "regex_citation_support_specific": 0.828,
+      "profile_answers_quoting_pct": 0.0,
+      "median_total_s_by_mode": {
+        "profile": 51.8,
+        "search": 25.8
+      },
+      "total_minutes": 23.2
+    },
+    "llama3.2:3b": {
+      "n_questions": 42,
+      "routing_accuracy": 0.952,
+      "refusal_recall_unanswerable": 0.625,
+      "refusal_source_unanswerable": {
+        "llm": 4,
+        "none": 3,
+        "retrieval": 1
+      },
+      "false_refusal_rate": 0.0,
+      "refusal_rate_by_type": {
+        "aggregate": 0.0,
+        "specific": 0.0,
+        "trap": 0.0,
+        "unanswerable": 0.625
+      },
+      "refusal_kind_unanswerable": {
+        "full": 5,
+        "hedged": 3
+      },
+      "abstention_unanswerable": 1.0,
+      "refusal_kind_answerable": {
+        "none": 27,
+        "hedged": 7
+      },
+      "answers_with_invalid_citation": 0.0,
+      "mean_citations_per_answer": 7.21,
+      "mean_cites_per_bullet": 1.87,
+      "share_uncited_bullets": 0.098,
+      "regex_citation_support_specific": 0.765,
+      "profile_answers_quoting_pct": 0.0,
+      "median_total_s_by_mode": {
+        "profile": 30.9,
+        "search": 19.5
+      },
+      "total_minutes": 15.4
+    }
+  }
+}

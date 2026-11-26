@@ -20,3 +20,5 @@ tokenizers==0.23.3
 torch==2.15.0+cpu
 transformers==5.22.2
 umap-learn==0.6.0c
+#Step 4 - RAG
+chromadb==1.5.9

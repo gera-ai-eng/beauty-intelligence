@@ -1,0 +1,166 @@
+{
+  "machine": {
+    "os": "Windows",
+    "cpu_count": 16
+  },
+  "settings": {
+    "num_ctx": 4096,
+    "runs": 3,
+    "n_reviews_in_context": 10,
+    "temperature": 0
+  },
+  "products": [
+    {
+      "product_id": "P420652",
+      "product_name": "Lip Sleeping Mask Intense Hydration with Vitamin C",
+      "brand_name": "LANEIGE"
+    },
+    {
+      "product_id": "P427421",
+      "product_name": "Protini Polypeptide Firming Refillable Moisturizer",
+      "brand_name": "Drunk Elephant"
+    },
+    {
+      "product_id": "P411540",
+      "product_name": "Cicapair Tiger Grass Color Correcting Treatment SPF 30",
+      "brand_name": "Dr. Jart+"
+    }
+  ],
+  "models": {
+    "qwen2.5:7b": {
+      "summary": {
+        "load_s": 7.19,
+        "median_prompt_tokens": 885,
+        "median_prompt_tok_per_s": 33.5,
+        "median_gen_tokens": 112,
+        "median_gen_tok_per_s": 6.8,
+        "median_total_s": 48.55
+      },
+      "runs": [
+        {
+          "prompt_tokens": 885,
+          "prompt_s": 27.32,
+          "prompt_tok_per_s": 32.4,
+          "gen_tokens": 228,
+          "gen_s": 33.45,
+          "gen_tok_per_s": 6.8,
+          "total_s": 60.78,
+          "product_id": "P420652",
+          "answer": "- Review [R1] states that the product made the reviewer's lips peel, worsening the condition.\n- Review [R2] mentions that the brand tests on animals, leading to a negative review despite the product's smooth application.\n- Review [R3] claims the product is overpriced and ineffective, suggesting Vaseline as a cheaper alternative.\n- Review [R4] notes no improvement in dry lips despite consistent use.\n- Review [R5] reports that the product did not last through the night and caused breakouts around the lips.\n- Review [R6] suggests that the product is similar to Vaseline and not worth the price.\n- Review [R7] expresses disappointment in the product's lack of significant results despite high expectations.\n- Review [R8] finds the product to be only marginally better than a lip gloss and not worth the price.\n- Review [R9] criticizes the product for not delivering on its claims of exfoliation and moisture.\n- Review [R10] states that the product is no better than a regular lip balm and is overly sweet-tasting."
+        },
+        {
+          "prompt_tokens": 687,
+          "prompt_s": 19.05,
+          "prompt_tok_per_s": 36.1,
+          "gen_tokens": 112,
+          "gen_s": 15.93,
+          "gen_tok_per_s": 7.0,
+          "total_s": 35.02,
+          "product_id": "P427421",
+          "answer": "- The product is too greasy and heavy for some users, leading to breakouts [R1][R6].\n- It causes skin irritation and burning, particularly for those with sensitive skin or rosacea [R2][R6].\n- The product is not hydrating enough for very dry skin and can dry out the skin [R3][R5].\n- It leads to breakouts and acne for many users [R2][R8][R9].\n- The product is overpriced for its effects [R1][R3]."
+        },
+        {
+          "prompt_tokens": 1168,
+          "prompt_s": 34.86,
+          "prompt_tok_per_s": 33.5,
+          "gen_tokens": 92,
+          "gen_s": 13.65,
+          "gen_tok_per_s": 6.7,
+          "total_s": 48.55,
+          "product_id": "P411540",
+          "answer": "- Texture issues and stickiness [R1][R7][R9]\n- Strong and unpleasant smell [R2][R9]\n- Breakouts and skin irritation, especially for those with rosacea or sensitive skin [R1][R4][R10]\n- Ineffectiveness for dry skin and those with textured or acne-prone skin [R1][R6][R8]\n- Pilling and green tint [R9]"
+        }
+      ]
+    },
+    "qwen2.5:3b": {
+      "summary": {
+        "load_s": 4.12,
+        "median_prompt_tokens": 885,
+        "median_prompt_tok_per_s": 75.2,
+        "median_gen_tokens": 102,
+        "median_gen_tok_per_s": 14.4,
+        "median_total_s": 18.96
+      },
+      "runs": [
+        {
+          "prompt_tokens": 885,
+          "prompt_s": 11.87,
+          "prompt_tok_per_s": 74.6,
+          "gen_tokens": 102,
+          "gen_s": 7.06,
+          "gen_tok_per_s": 14.4,
+          "total_s": 18.96,
+          "product_id": "P420652",
+          "answer": "[1] [R1] [R3] [R5] [R6] [R7] [R8] [R9] [R10] The main complaints about the 'Lip Sleeping Mask Intense Hydration with Vitamin C' by LANEIGE include not working for some users, making lips dry, not lasting the night, not moisturizing effectively, and having a short-lived effect. Some users also noted it was too sweet and not worth the price."
+        },
+        {
+          "prompt_tokens": 687,
+          "prompt_s": 8.24,
+          "prompt_tok_per_s": 83.3,
+          "gen_tokens": 129,
+          "gen_s": 8.75,
+          "gen_tok_per_s": 14.7,
+          "total_s": 17.03,
+          "product_id": "P427421",
+          "answer": "[1] [R1] and [R6] complain about the product causing breakouts, indicating sensitivity issues.\n[2] [R1] mentions it's too greasy and heavy, not suitable for sensitive skin.\n[3] [R2] and [R9] highlight the product's effectiveness in causing breakouts, especially for those with sensitive skin.\n[4] [R3] and [R5] suggest the product is not moisturizing enough for dry skin.\n[5] [R4] and [R8] indicate the product led to dry patches, contradicting the product's claims of hydration."
+        },
+        {
+          "prompt_tokens": 1168,
+          "prompt_s": 15.53,
+          "prompt_tok_per_s": 75.2,
+          "gen_tokens": 53,
+          "gen_s": 3.7,
+          "gen_tok_per_s": 14.3,
+          "total_s": 19.27,
+          "product_id": "P411540",
+          "answer": "- Texture issues and dry look [R1]\n- Strong smell [R2]\n- Not suitable for sensitive skin [R4]\n- No coverage and clings to skin [R3]\n- Breakouts and irritation [R5], [R8]"
+        }
+      ]
+    },
+    "llama3.2:3b": {
+      "summary": {
+        "load_s": 4.15,
+        "median_prompt_tokens": 895,
+        "median_prompt_tok_per_s": 72.8,
+        "median_gen_tokens": 147,
+        "median_gen_tok_per_s": 13.3,
+        "median_total_s": 23.54
+      },
+      "runs": [
+        {
+          "prompt_tokens": 895,
+          "prompt_s": 12.43,
+          "prompt_tok_per_s": 72.0,
+          "gen_tokens": 147,
+          "gen_s": 11.09,
+          "gen_tok_per_s": 13.3,
+          "total_s": 23.54,
+          "product_id": "P420652",
+          "answer": "Here are the main complaints about 'Lip Sleeping Mask Intense Hydration with Vitamin C' by LANEIGE:\n\n* The product does not provide long-lasting hydration and instead causes dryness and peeling [R1], [R7], [R10].\n* The product is not cruelty-free, which is a major concern for some customers [R2].\n* The product does not provide any significant exfoliation benefits, and the \"moisture\" is short-lived [R9].\n* The product is overpriced compared to similar products on the market, such as Vaseline [R3], [R8].\n* The product has a strong, sweet scent that some customers find unpleasant [R10]."
+        },
+        {
+          "prompt_tokens": 698,
+          "prompt_s": 8.45,
+          "prompt_tok_per_s": 82.6,
+          "gen_tokens": 140,
+          "gen_s": 10.2,
+          "gen_tok_per_s": 13.7,
+          "total_s": 18.72,
+          "product_id": "P427421",
+          "answer": "Here are the main complaints about 'Protini Polypeptide Firming Refillable Moisturizer' by Drunk Elephant:\n\n* Greasiness and heaviness, causing breakouts and skin irritation [R1][R6][R9]\n* Not moisturizing enough for dry skin, causing dryness and dry patches [R5][R10]\n* Causes breakouts, including deep breakouts, in users with clear skin [R8][R9]\n* Not suitable for sensitive skin, causing breakouts and skin irritation [R1][R6][R9]\n* Not well-formulated, with some users experiencing no effects or poor mixing with other products [R7]"
+        },
+        {
+          "prompt_tokens": 1176,
+          "prompt_s": 16.16,
+          "prompt_tok_per_s": 72.8,
+          "gen_tokens": 213,
+          "gen_s": 17.31,
+          "gen_tok_per_s": 12.3,
+          "total_s": 33.53,
+          "product_id": "P411540",
+          "answer": "Here are the main complaints about 'Cicapair Tiger Grass Color Correcting Treatment SPF 30' by Dr. Jart+:\n\n* **Texture issues**: Many reviewers have experienced dry, cakey, or sticky texture, which doesn't blend well with their skin. [R1][R7][R9]\n* **Strong smell**: Some reviewers have mentioned a strong, unpleasant smell that lingers throughout the day. [R2]\n* **Not suitable for sensitive skin**: Reviewers with rosacea, dry skin, or sensitive skin have reported adverse reactions, including redness, breakouts, and irritation. [R1][R4][R5][R6]\n* **Color issues**: Reviewers with fair or pale skin have reported that the product turns too dark or has an orange tint, making it unsuitable for their skin tone. [R8]\n* **Pilling and uneven application**: Some reviewers have experienced the product pilling or forming a green tint on their skin, which can be difficult to blend. [R9]"
+        }
+      ]
+    }
+  }
+}

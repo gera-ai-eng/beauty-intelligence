@@ -1,0 +1,40 @@
+{
+  "collection": "reviews_minilm",
+  "chromadb_version": "1.5.9",
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "lexicon_version": 2,
+  "pos_per_product": 20,
+  "n_docs": 236624,
+  "by_polarity": {
+    "negative": 113931,
+    "neutral": 81700,
+    "positive": 40993
+  },
+  "n_products": 2351,
+  "n_brands": 142,
+  "share_with_factor": {
+    "negative": 0.827,
+    "neutral": 0.7,
+    "positive": 0.407
+  },
+  "factor_share": {
+    "no_effect": 0.1715,
+    "condition_not_treated": 0.0171,
+    "skin_reaction": 0.1528,
+    "skin_type_mismatch": 0.0316,
+    "dryness": 0.0727,
+    "texture": 0.1345,
+    "scent": 0.2232,
+    "value": 0.1198,
+    "hype": 0.1171,
+    "color_finish": 0.0134,
+    "packaging": 0.0629,
+    "underfill": 0.0036,
+    "tool_defect": 0.0038,
+    "ethics_sustainability": 0.0102,
+    "reformulation": 0.0099,
+    "logistics": 0.0028,
+    "return_intent": 0.0461
+  },
+  "minutes": 30.3
+}
