@@ -22,3 +22,8 @@ transformers==5.22.2
 umap-learn==0.6.0c
 #Step 4 - RAG
 chromadb==1.5.9
+#Step 5 - FastAPI
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+httpx==0.28.1
+pydantic==2.14.3

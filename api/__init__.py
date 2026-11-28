@@ -1,0 +1,1 @@
+"""Beauty Intelligence REST API (FastAPI)."""
