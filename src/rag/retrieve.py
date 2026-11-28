@@ -170,8 +170,8 @@ class Retriever:
 
     def embed(self, query: str) -> np.ndarray:
         #L2-normalized float32 query embedding, shape (1, dim)
-        return self.model.encode([query], normalize_embeddings=True,
-                                 convert_to_numpy=True).astype(np.float32)
+        return self.model.encode([query], normalize_embeddings=True, convert_to_numpy=True,
+                                 show_progress_bar=False).astype(np.float32)
 
     def search(self, query: str, k: int = 10, filters: Filters | None = None,
                mmr: bool = False, fetch_k: int = 50, lambda_: float = 0.7) -> list[Hit]:
