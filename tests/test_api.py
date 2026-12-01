@@ -9,11 +9,12 @@ import json
 from types import SimpleNamespace
 
 import pytest
+import pandas as pd
 from fastapi.testclient import TestClient
 
 import api.deps as deps
 import src.rag.generate as generate
-from api.deps import AppState, CachedRAG, Catalog, ProfileCache
+from api.deps import AppState, CachedRAG, Catalog, PriorityTable, ProfileCache
 from api.main import create_app
 from api.schemas import ALLOWED_MODELS, BrandOut, CategoryOut, ProductOut
 from src.rag.generate import QUALITY_MODEL, OllamaError, OllamaTimeout, OllamaUnavailable
@@ -95,11 +96,48 @@ class FakeLLM:
                "eval_count": len(words), "total_duration": 2e9}
 
 
+NAN = float("nan")
+
+
+def prow(level, scope_id, factor, score, over=None, rank=None, k=20, brand=None,
+         category=None, name=None) -> dict:
+    #One priority_scores row with fixed components
+    return dict(level=level, scope_id=scope_id, scope_name=name or scope_id, brand=brand,
+                category=category, factor=factor, is_outcome=factor == "return_intent",
+                n_neg=100, n_pos=200, k_neg=k, rate=k / 100, rate_lb=k / 100 - 0.05,
+                share_pos=0.01, excess_lb=0.1, severity=1.0, impact=1.0, score=score,
+                rank=rank, rate_parent=None if over is None else 0.1, over_index=over)
+
+
+def make_priority() -> PriorityTable:
+    #Tiny priority table: global, 2 brands, 1 category, 2 products
+    lip = dict(brand="LANEIGE", category="Lip Balms & Treatments", name="Lip Mask")
+    rows = [
+        prow("global", "all", "no_effect", 4.0, rank=1),
+        prow("global", "all", "scent", 0.0, rank=2),
+        prow("global", "all", "return_intent", NAN),
+        prow("brand", "LANEIGE", "dryness", 2.0, 3.0, 1, brand="LANEIGE"),
+        prow("brand", "LANEIGE", "scent", 1.0, 1.2, 2, brand="LANEIGE"),
+        prow("brand", "LANEIGE", "value", NAN, 0.5, k=5, brand="LANEIGE"),
+        prow("brand", "LANEIGE", "return_intent", NAN, brand="LANEIGE"),
+        prow("brand", "BrandX", "scent", 0.5, 1.0, 1, brand="BrandX"),
+        prow("category", "Moisturizers", "scent", 1.0, 1.5, 1, category="Moisturizers"),
+        prow("product", "P2", "dryness", 3.0, 2.5, 1, **lip),
+        prow("product", "P2", "scent", 0.4, 1.1, 2, **lip),
+        prow("product", "P1", "scent", 1.5, 4.0, 1, brand="BrandX", category="Moisturizers",
+             name="Hydra Cream"),
+    ]
+    df = pd.DataFrame(rows)
+    df["rank"] = df["rank"].astype("Int64")
+    return PriorityTable(df)
+
+
 # --------------------------------------------------------------------------- fixtures
 
 @pytest.fixture(autouse=True)
 def llm(monkeypatch) -> FakeLLM:
     #Mock every Ollama call for every test
+    monkeypatch.setenv("BI_PREWARM", "0")
     fake = FakeLLM()
     monkeypatch.setattr(generate, "ollama_chat", fake.chat)
     monkeypatch.setattr(generate, "ollama_chat_stream", fake.stream)
@@ -123,7 +161,7 @@ def fake() -> SimpleNamespace:
         categories=[CategoryOut(category="Moisturizers", n_products=1, n_reviews=100),
                     CategoryOut(category="Lip Balms & Treatments", n_products=2, n_reviews=80)])
     state = AppState(CachedRAG(retriever, QUALITY_MODEL, ProfileCache(4)), catalog,
-                     llm_queue_timeout=0.1)
+                     llm_queue_timeout=0.1, priority=make_priority())
     return SimpleNamespace(state=state, retriever=retriever)
 
 
@@ -310,6 +348,88 @@ def test_stream_ollama_down_error_event_releases_lock(client, fake, llm):
 def test_stream_validation_error_before_stream(client):
     r = client.post("/ask/stream", json={"question": "a"})
     assert r.status_code == 422
+
+
+# --------------------------------------------------------------------------- priority
+
+def test_priority_scope_corrected_and_ranked(client):
+    r = client.get("/priority", params={"level": "brand", "name": "laneige"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["scope_id"] == "LANEIGE" and body["n_neg"] == 100
+    assert [f["factor"] for f in body["factors"]] == ["dryness", "scent"]
+    assert [f["factor"] for f in body["outcome"]] == ["return_intent"]
+    assert body["outcome"][0]["score"] is None
+
+
+def test_priority_specific_view(client):
+    body = client.get("/priority", params={"level": "brand", "name": "LANEIGE",
+                                           "view": "specific"}).json()
+    assert [f["factor"] for f in body["factors"]] == ["dryness"]
+
+
+def test_priority_global_default(client):
+    body = client.get("/priority").json()
+    assert body["level"] == "global" and body["scope_id"] == "all"
+    assert body["factors"][0]["factor"] == "no_effect"
+
+
+def test_priority_unknown_brand_suggestions(client):
+    r = client.get("/priority", params={"level": "brand", "name": "Laneig"})
+    assert r.status_code == 422 and r.json()["suggestions"] == ["LANEIGE"]
+
+
+def test_priority_needs_name(client):
+    r = client.get("/priority", params={"level": "brand"})
+    assert r.status_code == 422 and "needs a name" in r.json()["detail"]
+
+
+def test_priority_top_brand_filter(client):
+    body = client.get("/priority/top", params={"level": "product", "brand": "laneige"}).json()
+    assert body["filters"] == {"brand": "LANEIGE"} and body["n_total"] == 2
+    assert [(i["scope_id"], i["factor"]) for i in body["items"]] == [("P2", "dryness"),
+                                                                     ("P2", "scent")]
+
+
+def test_priority_top_specific_factor(client):
+    body = client.get("/priority/top", params={"level": "product", "factor": "scent",
+                                               "view": "specific"}).json()
+    assert [i["scope_id"] for i in body["items"]] == ["P1"]
+
+
+def test_priority_top_filter_level_mismatch(client):
+    r = client.get("/priority/top", params={"level": "brand", "category": "Moisturizers"})
+    assert r.status_code == 422 and "only applies" in r.json()["detail"]
+
+
+def test_priority_top_unknown_factor(client):
+    r = client.get("/priority/top", params={"factor": "scnet"})
+    assert r.status_code == 422 and r.json()["suggestions"] == ["scent"]
+
+
+def test_priority_unavailable(client, fake):
+    fake.state.priority = None
+    for path in ("/priority", "/priority/top"):
+        r = client.get(path)
+        assert r.status_code == 503 and "src.priority.score" in r.json()["detail"]
+    health = client.get("/health").json()
+    assert health["status"] == "degraded" and health["priority_ok"] is False
+
+
+def test_health_reports_priority_and_prewarm(client):
+    body = client.get("/health").json()
+    assert body["priority_ok"] is True and body["priority_rows"] == 12
+    assert body["prewarm"] == {"total": 0, "done": 0, "failed": 0, "running": False}
+
+
+def test_prewarm_fills_cache_with_profile_keys(client, fake):
+    assert deps.start_prewarm(fake.state) is None
+    deps.prewarm_categories(fake.state)
+    assert fake.state.prewarm.as_dict() == {"total": 2, "done": 2, "failed": 0,
+                                            "running": False}
+    assert fake.retriever.profile_calls == 2
+    p = client.post("/profile", json={"category": "moisturizers"}).json()
+    assert p["cached"] is True and fake.retriever.profile_calls == 2
 
 
 # --------------------------------------------------------------------------- privacy

@@ -24,6 +24,8 @@ from src.rag.retrieve import FactorEvidence, Filters, Hit, Profile
 ALLOWED_MODELS = (QUALITY_MODEL, FAST_MODEL)
 Mode = Literal["auto", "search", "profile"]
 Polarity = Literal["negative", "neutral", "positive"]
+PriorityLevel = Literal["global", "category", "brand", "product"]
+PriorityView = Literal["score", "specific"]
 
 
 # --------------------------------------------------------------------------- requests
@@ -273,6 +275,9 @@ class HealthOut(BaseModel):
     ollama_ok: bool
     ollama_models: list[str]
     missing_models: list[str]
+    priority_ok: bool = False
+    priority_rows: int | None = None
+    prewarm: dict[str, int | bool] = Field(default_factory=dict)
     details: dict[str, str] = Field(default_factory=dict)
 
 
@@ -300,6 +305,61 @@ class CategoryOut(BaseModel):
     category: str
     n_products: int
     n_reviews: int
+
+
+class FactorPriorityOut(BaseModel):
+    """One (scope, factor) row of the priority table; every figure comes from code"""
+
+    level: PriorityLevel
+    scope_id: str
+    scope_name: str | None
+    brand: str | None
+    category: str | None
+    factor: str
+    is_outcome: bool
+    n_neg: int
+    n_pos: int
+    k_neg: int
+    rate: float | None = Field(None, description="share of in-scope negatives flagging the factor")
+    rate_lb: float | None = Field(None, description="Wilson 95% lower bound of rate")
+    share_pos: float | None = Field(None, description="same share among in-scope positives "
+                                                      "(0 if fewer than 10 positives)")
+    excess_lb: float | None = Field(None, description="max(rate_lb - share_pos, 0)")
+    severity: float | None = Field(None, description="P(1 star | neg, factor) / P(1 star | neg), "
+                                                     "global per factor")
+    impact: float | None = Field(None, description="mean rating drop when the factor is "
+                                                   "mentioned (shrunk toward the global impact)")
+    score: float | None = Field(None, description="excess_lb * ln(1 + k_neg) * severity * "
+                                                  "max(impact, 0); null if unscored")
+    rank: int | None = Field(None, description="rank of the score within the scope")
+    rate_parent: float | None = Field(None, description="rate in the parent scope (global, "
+                                                        "or the product's category)")
+    over_index: float | None = Field(None, description="rate_lb / rate_parent")
+
+
+class PriorityOut(BaseModel):
+    """Factor priorities of one scope (heuristic score, see reports/priority_summary.json)"""
+
+    level: PriorityLevel
+    scope_id: str
+    scope_name: str | None
+    view: PriorityView
+    n_neg: int
+    n_pos: int
+    factors: list[FactorPriorityOut] = Field(..., description="scored factors kept by the "
+                                                              "view, best score first")
+    outcome: list[FactorPriorityOut] = Field(..., description="outcome factors "
+                                                              "(return_intent): stats, no score")
+
+
+class PriorityTopOut(BaseModel):
+    """Cross-scope ranking of (scope, factor) issues"""
+
+    level: PriorityLevel
+    view: PriorityView
+    filters: dict[str, str]
+    n_total: int = Field(..., description="matching rows before the limit")
+    items: list[FactorPriorityOut]
 
 
 class ErrorOut(BaseModel):
