@@ -1,0 +1,4 @@
+# Streamlit container: talks to the API over HTTP only, no import from src/.
+streamlit==1.67.0
+httpx==0.28.1
+pandas==3.1.1

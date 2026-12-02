@@ -199,3 +199,17 @@ def test_question_set_is_consistent():
         if q["type"] == "specific":
             assert q["relevant_regex"]
         assert q["expect_refusal"] == (q["type"] == "unanswerable")
+
+
+def test_ollama_host_env_override(monkeypatch):
+    #BI_OLLAMA_HOST overrides the default Ollama URL (trailing slash stripped)
+    import importlib
+    import src.rag.generate as gen
+
+    monkeypatch.setenv("BI_OLLAMA_HOST", "http://host.docker.internal:11434/")
+    try:
+        assert importlib.reload(gen).HOST == "http://host.docker.internal:11434"
+    finally:
+        monkeypatch.delenv("BI_OLLAMA_HOST")
+        importlib.reload(gen)
+    assert gen.HOST == "http://127.0.0.1:11434"

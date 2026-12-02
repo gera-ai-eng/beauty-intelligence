@@ -20,6 +20,7 @@ answer as events (meta, tokens, done). Both share `prepare()` (retrieval +
 prompt) and `finalize()` (refusal detection + citation parsing).
 """
 from __future__ import annotations
+import os
 
 import argparse
 import json
@@ -32,7 +33,8 @@ from dataclasses import asdict, dataclass, field
 
 from src.rag.retrieve import Filters, Hit, Profile, Retriever
 
-HOST = "http://127.0.0.1:11434"
+HOST = os.environ.get("BI_OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+"""Ollama base URL. Override with BI_OLLAMA_HOST (e.g. http://host.docker.internal:11434 in Docker)."""
 QUALITY_MODEL = "qwen2.5:7b"
 FAST_MODEL = "llama3.2:3b"
 REFUSAL = "NOT ENOUGH EVIDENCE"

@@ -1,0 +1,16 @@
+# API container: uvicorn api.main:app. Direct imports of src/rag + api/ only (measured with
+# scratch/check_api_imports.py); everything else comes in as a dependency.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+transformers==5.22.2
+tokenizers==0.23.3
+sentence-transformers==6.3.0
+chromadb==1.5.9
+# Pinned: the DuckDB file format must match the version that wrote beauty.duckdb
+duckdb==2.0.0
+pandas==3.1.1
+pyarrow==26.0.1
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.3
+httpx==0.28.1

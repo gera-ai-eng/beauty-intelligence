@@ -24,10 +24,10 @@ from pathlib import Path
 import duckdb
 
 from src.config import DB_PATH
+from src.rag.generate import HOST
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 REPORT_PATH = PROJECT_ROOT / "reports" / "llm_latency.json"
-HOST = "http://localhost:11434"
 DEFAULT_MODELS = ["qwen2.5:7b", "qwen2.5:3b", "llama3.2:3b"]
 N_REVIEWS = 10
 

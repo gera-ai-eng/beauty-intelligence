@@ -5,7 +5,7 @@ import pytest
 
 from src.config import DB_PATH
 
-pytestmark = pytest.mark.skipif(not DB_PATH.exists(), reason="runt the data pipeline first")
+pytestmark = pytest.mark.skipif(not DB_PATH.exists(), reason="run the data pipeline first")
 
 @pytest.fixture(scope="module")
 def con():
