@@ -51,9 +51,10 @@ jobs:
         run: >
           docker run --rm
           -v "$PWD/tests:/app/tests:ro"
+          -v "$PWD/eval:/app/eval:ro"
           -v "$PWD/pytest.ini:/app/pytest.ini:ro"
           bi-api
-          sh -c "pip install --user --quiet pytest &&
+          sh -c "pip install --user --quiet --no-warn-script-location pytest &&
           python -m pytest -q -rs -p no:cacheprovider
           tests/test_api.py tests/test_rag.py tests/test_priority.py"
       - name: Image sizes
