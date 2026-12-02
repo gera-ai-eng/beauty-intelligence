@@ -1,0 +1,23 @@
+# Build context = code + requirements only. Data and models are mounted at runtime, never baked in.
+.git
+.gitignore
+venv_bi*/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.env
+*.log
+
+# Large or personal folders
+data/
+models/
+docs/
+notebooks/
+scratch/
+reports/
+eval/runs/
+sql/exercises/
+PROJECT_STATE.md
+README.md

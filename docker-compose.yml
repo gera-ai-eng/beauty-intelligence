@@ -1,0 +1,40 @@
+# Local stack: FastAPI + Streamlit. Ollama runs on the host (models already pulled there).
+# Usage from the repo root:  docker compose up --build
+#   app -> http://127.0.0.1:8501   API docs -> http://127.0.0.1:8000/docs
+# Prerequisites: data/processed built by the pipeline (DuckDB + Chroma), Ollama running on the host.
+# On a Linux host, Ollama must listen beyond loopback for containers to reach it (OLLAMA_HOST=0.0.0.0).
+name: beauty-intelligence
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: bi-api
+    environment:
+      BI_OLLAMA_HOST: http://host.docker.internal:11434
+      # Category profile prewarm is on by default; set BI_PREWARM=0 to disable it.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Chroma (SQLite) needs write access to its folder...
+      - ./data/processed:/app/data/processed
+      # ...but the DuckDB file is mounted read-only on top (catalog + priority table are read once).
+      - ./data/processed/beauty.duckdb:/app/data/processed/beauty.duckdb:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    image: bi-app
+    environment:
+      BI_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    restart: unless-stopped

@@ -1,0 +1,60 @@
+# CI: unit tests on a clean machine + Docker images built and tested.
+# No data, no models, no Ollama on GitHub: data-dependent tests skip themselves.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Unit tests (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-api.txt
+            requirements-app.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q -rs
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose file
+        run: docker compose config --quiet
+      - name: Build API image
+        run: docker build -f docker/api.Dockerfile -t bi-api .
+      - name: Build app image
+        run: docker build -f docker/app.Dockerfile -t bi-app .
+      - name: Run API tests inside the API image
+        run: >
+          docker run --rm
+          -v "$PWD/tests:/app/tests:ro"
+          -v "$PWD/pytest.ini:/app/pytest.ini:ro"
+          bi-api
+          sh -c "pip install --user --quiet pytest &&
+          python -m pytest -q -rs -p no:cacheprovider
+          tests/test_api.py tests/test_rag.py tests/test_priority.py"
+      - name: Image sizes
+        run: docker image ls --filter "reference=bi-*"
